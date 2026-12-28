@@ -23,7 +23,7 @@ Access is free with an AInvest account. Usage limits apply. You need an MCP clie
 https://open.ainvest.com/mcp
 ```
 
-1. In your client’s settings, add a remote MCP server named **AInvest**.
+1. In your client’s settings, add a remote MCP server named `ainvest-finance-data`.
 2. Paste the URL above. If your client asks for a transport, select **Streamable HTTP**.
 3. Connect and sign in to AInvest when prompted. Review the requested permissions and select **Allow**.
 
@@ -40,24 +40,26 @@ If your agent can edit MCP settings, paste this into the chat.
 ### Claude Code
 
 ```sh
-claude mcp add --transport http ainvest --scope user https://open.ainvest.com/mcp
+claude mcp add --transport http ainvest-finance-data --scope user https://open.ainvest.com/mcp
 ```
 
-This adds AInvest across your projects. If prompted, open `/mcp` in Claude Code and select `ainvest` to sign in.
+This adds AInvest across your projects. If prompted, open `/mcp` in Claude Code and select `ainvest-finance-data` to sign in.
 
 ### Codex CLI
 
 ```sh
-codex mcp add ainvest --url https://open.ainvest.com/mcp
+codex mcp add ainvest-finance-data --url https://open.ainvest.com/mcp
 ```
 
-If you still need to sign in, run `codex mcp login ainvest`.
+If you still need to sign in, run `codex mcp login ainvest-finance-data`.
 
 ### Cursor and VS Code
 
-[![Add to Cursor](assets/add-to-cursor.svg)](https://cursor.com/en/install-mcp?name=ainvest&config=eyJ1cmwiOiJodHRwczovL29wZW4uYWludmVzdC5jb20vbWNwIn0%3D) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fopen.ainvest.com%2Fmcp%22%7D)
+[![Add to Cursor](assets/add-to-cursor.svg)](https://cursor.com/en/install-mcp?name=ainvest-finance-data&config=eyJ1cmwiOiJodHRwczovL29wZW4uYWludmVzdC5jb20vbWNwIn0%3D) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest-finance-data&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fopen.ainvest.com%2Fmcp%22%7D)
 
 Confirm the server details in your editor, then sign in to AInvest when prompted.
+
+**Manual setup in Cursor** — [View mcp.json](examples/cursor/mcp.json). For a new setup, copy the file to `~/.cursor/mcp.json`. If you already have servers configured, merge only the `ainvest-finance-data` entry into your existing `mcpServers` object. Use either the install button or the manual setup.
 
 [AInvest setup guide](https://docs.ainvest.com/docs/financial-data-mcp) · [Run an offline earnings example](#apple-earnings-bridge)
 
