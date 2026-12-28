@@ -20,7 +20,7 @@ Access is free with an AInvest account. Usage limits apply. You need an MCP clie
 **Server URL**
 
 ```text
-https://mcp.ainvest.com/mcp
+https://open.ainvest.com/mcp
 ```
 
 1. In your client’s settings, add a remote MCP server named **AInvest**.
@@ -35,12 +35,12 @@ https://mcp.ainvest.com/mcp
 
 If your agent can edit MCP settings, paste this into the chat.
 
-> Add AInvest as a remote MCP server at `https://mcp.ainvest.com/mcp` using Streamable HTTP, prompt me to sign in if needed, then use AInvest to find Apple’s latest reported quarterly gross margin and fiscal quarter.
+> Add AInvest as a remote MCP server at `https://open.ainvest.com/mcp` using Streamable HTTP, prompt me to sign in if needed, then use AInvest to find Apple’s latest reported quarterly gross margin and fiscal quarter.
 
 ### Claude Code
 
 ```sh
-claude mcp add --transport http ainvest --scope user https://mcp.ainvest.com/mcp
+claude mcp add --transport http ainvest --scope user https://open.ainvest.com/mcp
 ```
 
 This adds AInvest across your projects. If prompted, open `/mcp` in Claude Code and select `ainvest` to sign in.
@@ -48,14 +48,14 @@ This adds AInvest across your projects. If prompted, open `/mcp` in Claude Code 
 ### Codex CLI
 
 ```sh
-codex mcp add ainvest --url https://mcp.ainvest.com/mcp
+codex mcp add ainvest --url https://open.ainvest.com/mcp
 ```
 
 If you still need to sign in, run `codex mcp login ainvest`.
 
 ### Cursor and VS Code
 
-[![Add to Cursor](assets/add-to-cursor.svg)](https://cursor.com/en/install-mcp?name=ainvest&config=eyJ1cmwiOiJodHRwczovL21jcC5haW52ZXN0LmNvbS9tY3AifQ%3D%3D) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.ainvest.com%2Fmcp%22%7D)
+[![Add to Cursor](assets/add-to-cursor.svg)](https://cursor.com/en/install-mcp?name=ainvest&config=eyJ1cmwiOiJodHRwczovL29wZW4uYWludmVzdC5jb20vbWNwIn0%3D) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fopen.ainvest.com%2Fmcp%22%7D)
 
 Confirm the server details in your editor, then sign in to AInvest when prompted.
 
