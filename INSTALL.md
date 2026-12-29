@@ -44,7 +44,7 @@ Run in a terminal (tested with Codex CLI 0.177.4). For a local checkout, replace
 ```sh
 codex plugin marketplace add Ainvest-Financial/ainvest-financial-data-mcp
 codex plugin add ainvest-financial-data@ainvest
-codex mcp login ainvest-finance-data
+codex mcp login ainvest-financial-data
 ```
 
 Check `codex plugin list` and `codex mcp list`, then start a new session and [verify](#verify).
@@ -53,11 +53,13 @@ Check `codex plugin list` and `codex mcp list`, then start a new session and [ve
 
 Choose one method for the intended scope. Review permissions and sign in with AInvest in your client.
 
-- **Claude Code** — For user scope run `claude mcp add --transport http ainvest-finance-data --scope user https://open.ainvest.com/mcp`. For project scope merge the [server entry](examples/claude-code/.mcp.json) into the target project's `.mcp.json`. Open `/mcp` to authenticate.
-- **Codex** — Run `codex mcp add ainvest-finance-data --url https://open.ainvest.com/mcp` or merge the [TOML example](examples/codex/config.toml) into `~/.codex/config.toml`. Then run `codex mcp login ainvest-finance-data`.
+- **Claude Code** — For user scope run `claude mcp add --transport http ainvest-financial-data --scope user https://open.ainvest.com/mcp`. For project scope merge the [server entry](examples/claude-code/.mcp.json) into the target project's `.mcp.json`. Open `/mcp` to authenticate.
+- **Codex** — Run `codex mcp add ainvest-financial-data --url https://open.ainvest.com/mcp` or merge the [TOML example](examples/codex/config.toml) into `~/.codex/config.toml`. Then run `codex mcp login ainvest-financial-data`.
 - **Cursor** — Merge the [server entry](examples/cursor/mcp.json) into `~/.cursor/mcp.json` or the project's `.cursor/mcp.json`.
 - **Cursor or VS Code** — The [install buttons](README.md#mcp-connection-only) are an alternative to manual setup. Review the server details before confirming.
-- **Other clients** — Add `ainvest-finance-data` using Streamable HTTP at `https://open.ainvest.com/mcp` with OAuth.
+- **Other clients** — Add `ainvest-financial-data` using Streamable HTTP at `https://open.ainvest.com/mcp` with OAuth.
+
+> **Existing configs:** If you already configured this endpoint under the legacy name `ainvest-finance-data`, keep reusing it — no need to rename or add a duplicate entry.
 
 If requested, add the skill below. Otherwise go to [Verify](#verify).
 

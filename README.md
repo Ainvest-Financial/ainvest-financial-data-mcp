@@ -9,13 +9,60 @@
 
 # AInvest Financial Data MCP & Agent Skill
 
-[AInvest](https://www.ainvest.com/) gives AI assistants read-only access to **1,800+ financial indicators** across US stocks, ETFs, macroeconomics, government bonds and crypto. The [research skill](skills/ainvest-financial-data/SKILL.md) helps your agent choose metrics, compare matching fiscal periods and cite sources.
+[AInvest](https://www.ainvest.com/) gives AI assistants read-only access to **1,800+ financial indicators** across US stocks, ETFs, macroeconomics, government bonds, and crypto, paired with an [agent research skill](skills/ainvest-financial-data/SKILL.md) that guides metric selection, fiscal-period alignment, and source attribution.
 
-[Installation](#installation) · [Research examples](#research-examples) · [Featured financial metrics](#featured-financial-metrics) · [Tool reference](https://docs.ainvest.com/docs/financial-data-mcp/tools)
+[Installation](#installation) · [Data coverage](#data-coverage) · [MCP tools](#mcp-tools) · [Research examples](#research-examples) · [Apple earnings bridge](#apple-earnings-bridge) · [FAQ](#faq)
+
+---
+
+## Overview
+
+This repository distributes the remote MCP connection and research skill with **no local server or build required**:
+
+| Component | Identifier | Purpose |
+| --- | --- | --- |
+| **Remote MCP server** | `ainvest-financial-data` | Read-only Streamable HTTP endpoint at `https://open.ainvest.com/mcp` with OAuth |
+| **Research skill** | `ainvest-financial-data` | Guides metric lookup, period alignment, quote/news linking, and citations |
+| **Plugin marketplace** | `ainvest` | Bundles both components for Claude Code and Codex CLI |
+
+- **Access:** Free with an AInvest account (usage limits apply). Authenticate via OAuth in your client.
+- **Scope:** Read-only research data. Excludes real-time exchange quotes, OHLCV bars, order placement, and private brokerage accounts.
+
+---
 
 ## Installation
 
-**Ask your agent to install AInvest.** Paste this into a client that can read GitHub and manage its settings.
+Choose the setup that matches your client. For local checkouts, existing-setup reuse, or client-specific details, see [INSTALL.md](INSTALL.md).
+
+### Full plugin (MCP + Skill)
+
+Recommended for new setups. Each plugin installs both the MCP connection and the research skill.
+
+**Claude Code** (2.1.275+) — Run inside Claude Code, then open `/mcp` to sign in:
+
+```text
+/plugin install ainvest-financial-data --marketplace Ainvest-Financial/ainvest-financial-data-mcp
+```
+
+**Codex CLI** — Run in your terminal, then start a new session:
+
+```sh
+codex plugin marketplace add Ainvest-Financial/ainvest-financial-data-mcp
+codex plugin add ainvest-financial-data@ainvest
+codex mcp login ainvest-financial-data
+```
+
+### MCP connection only
+
+Use these buttons to add the data connection alone. If your client supports skills, you can [add the skill separately](INSTALL.md#install-the-skill-separately).
+
+[![Add to Cursor](assets/add-to-cursor.svg)](https://cursor.com/en/install-mcp?name=ainvest-financial-data&config=eyJ1cmwiOiJodHRwczovL29wZW4uYWludmVzdC5jb20vbWNwIn0%3D) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest-financial-data&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fopen.ainvest.com%2Fmcp%22%7D)
+
+For manual setup, configure `ainvest-financial-data` at `https://open.ainvest.com/mcp` using Streamable HTTP and OAuth. Existing configs using the legacy name `ainvest-finance-data` can be reused as-is. See [client-specific instructions](INSTALL.md#mcp-connection-only) or the [AInvest setup guide](https://docs.ainvest.com/docs/financial-data-mcp).
+
+### Install via your agent
+
+Paste this prompt into any client that can read GitHub and manage its settings:
 
 ```text
 Install AInvest Financial Data for my current client from
@@ -27,51 +74,23 @@ Verify the skill and tools, then query Apple's latest reported quarterly gross
 margin. Show the fiscal quarter, percentage, metric ID and source.
 ```
 
-Access is free with an AInvest account. Usage limits apply. Complete OAuth in your client.
+### Verify your installation
 
-**Already connected?** [Add only the skill](INSTALL.md#install-the-skill-separately). If both components are present, [verify the installation](INSTALL.md#verify).
-
-### Install the full plugin
-
-For a new setup, choose one client. Both plugins include the MCP connection and the skill.
-
-**Claude Code** — Run inside Claude Code 2.1.275+ and open `/mcp` to sign in.
-
-```text
-/plugin install ainvest-financial-data --marketplace Ainvest-Financial/ainvest-financial-data-mcp
-```
-
-**Codex CLI** — Run in your terminal, then start a new session.
-
-```sh
-codex plugin marketplace add Ainvest-Financial/ainvest-financial-data-mcp
-codex plugin add ainvest-financial-data@ainvest
-codex mcp login ainvest-finance-data
-```
-
-For local checkouts or clients without plugin support, follow [INSTALL.md](INSTALL.md).
-
-### MCP connection only
-
-Use these buttons for the data connection alone. In a client with skill support, you can [add the skill separately](INSTALL.md#install-the-skill-separately).
-
-[![Add to Cursor](assets/add-to-cursor.svg)](https://cursor.com/en/install-mcp?name=ainvest-finance-data&config=eyJ1cmwiOiJodHRwczovL29wZW4uYWludmVzdC5jb20vbWNwIn0%3D) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest-finance-data&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fopen.ainvest.com%2Fmcp%22%7D)
-
-For manual setup, add `ainvest-finance-data` at `https://open.ainvest.com/mcp` using Streamable HTTP and OAuth. See [client-specific instructions](INSTALL.md#mcp-connection-only) or the [AInvest setup guide](https://docs.ainvest.com/docs/financial-data-mcp).
-
-### Try your first query
+Already connected? Run this prompt (see [INSTALL.md#verify](INSTALL.md#verify) for full verification steps):
 
 > Use AInvest to find Apple's latest reported quarterly gross margin. Show the fiscal quarter, percentage, metric ID and source.
 
-[Verify the result](INSTALL.md#verify) · [Compare companies and explore other questions](#research-examples) · [Run an offline earnings example](#apple-earnings-bridge)
+---
 
-## Featured Financial Metrics
+## Data Coverage
 
-Explore a selection of metrics from AInvest’s catalog of 1,800+ financial indicators.
+**1,577 of the 1,800+ indicators support historical queries.** News, calendars, and holdings lists are exposed as separate collections. Coverage varies by security, country, and date ([see full data coverage](https://docs.ainvest.com/docs/financial-data-mcp/coverage)).
+
+### Equities & Fundamentals
 
 | Category | Example metrics and data |
 | --- | --- |
-| **AInvest Stock Scores** | Overall, fundamental, technical and sentiment scores, with separate scores for valuation, financial health, past performance, growth and dividends |
+| **AInvest Stock Scores** | Overall, fundamental, technical, and sentiment scores, plus separate scores for valuation, financial health, past performance, growth, and dividends |
 | **Earnings & Estimates** | Consensus EPS and revenue estimates, reported results, expected and actual release dates, links to original announcements |
 | **Valuation** | Forward P/E, fiscal-year highs and lows for P/E and EV/EBITDA, market cap to net current asset value |
 | **Financial Statements** | Revenue, deferred revenue, stock-based compensation, operating cash flow, capital expenditures, free cash flow |
@@ -79,29 +98,120 @@ Explore a selection of metrics from AInvest’s catalog of 1,800+ financial indi
 | **Working Capital & Debt** | Days sales outstanding, inventory days, net debt to equity, interest coverage |
 | **Banking & Insurance** | Net interest income, loan loss provisions, allowance for credit losses, total deposits, insurance service revenue |
 | **Company Profiles** | Industry, CEO, employee count, total shares issued, free float |
-| **Insider Trading** | SEC Form 4 purchases and sales by executives and directors, transaction dates, share counts, prices and summaries by insider |
-| **Initial Public Offerings (IPOs)** | Listing dates, final offer prices, shares offered, proceeds, overallotment shares sold and underwriting fees |
-| **Dividends** | Latest ex-dividend date, cash dividend per share, dividend yield, payout ratio and consecutive years of dividend growth |
+
+### Events, Filings & News
+
+| Category | Example metrics and data |
+| --- | --- |
+| **Insider Trading** | SEC Form 4 purchases and sales by executives and directors, transaction dates, share counts, prices, and summaries by insider |
+| **Initial Public Offerings (IPOs)** | Listing dates, final offer prices, shares offered, proceeds, overallotment shares sold, and underwriting fees |
+| **Dividends** | Latest ex-dividend date, cash dividend per share, dividend yield, payout ratio, and consecutive years of dividend growth |
 | **Share Buybacks** | Cash spent on common stock repurchases and buyback yield |
 | **Corporate Actions** | Upcoming and historical dividend and stock split dates |
-| **Market Calendars** | Earnings announcements, IPO schedules and economic releases |
-| **Company & Market News** | Recent headlines, company news and financial news flashes, with article links when available |
-| **ETF Holdings & Allocation** | Top holdings and weights, exposure by sector and region, holdings disclosure dates and related funds |
+| **Market Calendars** | Earnings announcements, IPO schedules, and economic releases |
+| **Company & Market News** | Recent headlines, company news, and financial news flashes, with article links when available |
+
+### ETFs
+
+| Category | Example metrics and data |
+| --- | --- |
+| **ETF Holdings & Allocation** | Top holdings and weights, exposure by sector and region, holdings disclosure dates, and related funds |
 | **ETF Structure & Flows** | Benchmark, replication strategy, expense ratio, net creations and redemptions, premium or discount to NAV |
 | **ETF Scores & Risk** | 30-day score change, explanations for changes in flow and momentum scores, maximum drawdown, Sortino ratio |
+
+### Macroeconomics, Rates & Crypto
+
+| Category | Example metrics and data |
+| --- | --- |
 | **Inflation & Labor** | Core PCE, five-year inflation expectations, nonfarm payrolls, initial and continuing jobless claims |
-| **Economic Activity & Energy** | Single-family housing starts, capacity utilization, Cushing crude oil inventories and US Strategic Petroleum Reserve stocks |
+| **Economic Activity & Energy** | Single-family housing starts, capacity utilization, Cushing crude oil inventories, and US Strategic Petroleum Reserve stocks |
 | **Rates & Sovereign Yields** | Effective federal funds rate, government bond yields across 37 maturities from one month to 50 years |
 | **Bitcoin On-Chain Data** | Share of BTC dormant for at least a year, coin days destroyed, BTC supply in profit and loss |
-| **Crypto Derivatives & Sentiment** | Open interest in USD, top traders’ long/short ratios by account and position size, Bitcoin dominance and the Crypto Fear & Greed Index |
+| **Crypto Derivatives & Sentiment** | Open interest in USD, top traders’ long/short ratios by account and position size, Bitcoin dominance, and the Crypto Fear & Greed Index |
 
-**1,577 indicators support historical queries**. News, calendars and holdings lists are separate collections. Coverage varies by security, country and date. [See data coverage](https://docs.ainvest.com/docs/financial-data-mcp/coverage).
+---
 
-## Apple earnings bridge
+## MCP Tools
+
+The server exposes two tools. Use `metrics_search` to check a field's definition, unit, and historical coverage, then pass its ID to `metrics_query` to retrieve values.
+
+See the [full MCP tool reference](https://docs.ainvest.com/docs/financial-data-mcp/tools) for complete schemas.
+
+### Query indicators
+
+Compare Apple and Microsoft on trailing P/E, ROE, and operating margin:
+
+```json
+{
+  "name": "metrics_query",
+  "arguments": {
+    "symbols": ["AAPL", "MSFT"],
+    "metrics": [
+      "price_to_earnings_ratio_ttm",
+      "return_on_equity_ttm",
+      "operating_profit_margin_ttm"
+    ]
+  }
+}
+```
+
+### Query collections
+
+Pass a collection ID in the same `metrics` array for lists and events:
+
+| Collection | ID |
+| --- | --- |
+| Insider transactions | `insider_trades` |
+| Corporate actions and market events | `market_calendar` |
+| News | `company_news` |
+| ETF constituents | `etf_holdings` |
+| ETF allocation | `etf_allocation` |
+| Related ETFs | `etf_related` |
+| Security lookup | `symbol_search` |
+
+For `market_calendar`, set `kind` to `earnings`, `economic`, `dividend`, `split`, or `ipo`. Example — NVIDIA stock splits in 2024:
+
+```json
+{
+  "name": "metrics_query",
+  "arguments": {
+    "metrics": ["market_calendar"],
+    "kind": "split",
+    "symbols": ["NVDA"],
+    "time_range": {"from": "2024-01-01", "to": "2024-12-31"}
+  }
+}
+```
+
+---
+
+## Research Examples
+
+Try these questions once connected:
+
+| Area | Task | Example prompt |
+| --- | --- | --- |
+| Equities | **AInvest scores** | Which of AAPL, MSFT and NVDA has the biggest gap between its fundamental and sentiment scores? What do the five fundamental components tell us? |
+| Equities | **Earnings surprises** | In which of the last four quarters did Microsoft beat consensus EPS but miss the revenue estimate? |
+| Equities | **Relative valuation** | What premium or discount does Apple trade at versus Microsoft on trailing earnings? Do ROE and operating margin rank the two firms the same way? |
+| Equities | **Earnings prep** | Ahead of NVIDIA's next release, did receivables or inventory grow materially faster than sales? What would you ask management? |
+| Equities | **Capital spending** | For Meta and Alphabet, how much of the increase in operating cash flow went back into capex over the past four quarters? |
+| Corporate actions | **Capital returns** | For Apple and Microsoft, compare dividend payout ratios and buyback yields. Which returned more cash through repurchases in the latest common fiscal year? |
+| Corporate actions | **Insider trading** | For the latest Form 4 trades available for NVDA, group purchases and sales by insider. Show the transaction dates, shares and prices. |
+| Corporate actions | **IPO terms** | Compare the final offer price and shares offered with reported IPO proceeds. Can the overallotment explain any difference? |
+| ETFs | **Portfolio exposure** | I hold 30% in QQQ, 5% in NVDA and the rest in cash. Does my total NVIDIA exposure exceed 8%? |
+| Macro & rates | **Rates** | Did the US 2s10s curve steepen over the past month? How much of the move came from each maturity? |
+| Crypto | **Bitcoin** | What share of tracked BTC supply is underwater, and how has that changed in 30 days? |
+
+---
+
+## Apple Earnings Bridge
+
+*Offline analysis example based on [Apple’s FY2025 Q4 consolidated statements, page 1](https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf). This example does not verify live MCP connectivity.*
 
 > Apple's net income rose 86% year over year in Q4 FY2025. How much of that increase came from operations?
 
-Only **22.3%** of the $12.73 billion increase came from higher operating income. Lower income tax expense accounted for **74.9%**. Apple had recorded a [one-time tax charge in the prior-year quarter](https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/).
+Only **22.3%** of the $12.73 billion increase came from higher operating income. Lower income tax expense accounted for **74.9%** — Apple had recorded a [one-time tax charge in the prior-year quarter](https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/).
 
 | [Apple (AAPL)](https://www.ainvest.com/stocks/NASDAQ-AAPL/) · USD millions | Q4 FY2024 | Q4 FY2025 | YoY |
 | --- | ---: | ---: | ---: |
@@ -111,11 +221,10 @@ Only **22.3%** of the $12.73 billion increase came from higher operating income.
 | Income tax expense | 14,874 | 5,338 | −64.1% |
 | Net income | 14,736 | 27,466 | +86.4% |
 
-Other pretax income contributed the remaining $358 million. For a forecast, consider the 9.6% rise in operating income separately from the change in taxes.
+Other pretax income contributed the remaining $358 million. For forecasting, separate the 9.6% rise in operating income from the one-time tax change.
 
-### Run the example
-
-The calculation uses [Apple’s quarterly statements, page 1](https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf). Run it offline in Python 3.8 or later.
+<details>
+<summary>Reproduce offline in Python 3.8+</summary>
 
 ```python
 # Apple fiscal fourth quarters, USD millions
@@ -133,71 +242,11 @@ for item, amount in [
     print(f"{item}: {amount / net_income_change:.1%}")
 ```
 
-## Research examples
+</details>
 
-| Task | Question |
-| --- | --- |
-| AInvest scores | Which of AAPL, MSFT and NVDA has the biggest gap between its fundamental and sentiment scores? What do the five fundamental components tell us? |
-| Earnings surprises | In which of the last four quarters did Microsoft beat consensus EPS but miss the revenue estimate? |
-| Insider trading | For the latest Form 4 trades available for NVDA, group purchases and sales by insider. Show the transaction dates, shares and prices. |
-| IPO terms | Compare the final offer price and shares offered with reported IPO proceeds. Can the overallotment explain any difference? |
-| Capital returns | For Apple and Microsoft, compare dividend payout ratios and buyback yields. Which returned more cash through repurchases in the latest common fiscal year? |
-| Capital spending | For Meta and Alphabet, how much of the increase in operating cash flow went back into capex over the past four quarters? |
-| Portfolio exposure | I hold 30% in QQQ, 5% in NVDA and the rest in cash. Does my total NVIDIA exposure exceed 8%? |
-| Relative valuation | What premium or discount does Apple trade at versus Microsoft on trailing earnings? Do ROE and operating margin rank the two firms the same way? |
-| Rates | Did the US 2s10s curve steepen over the past month? How much of the move came from each maturity? |
-| Earnings prep | Ahead of NVIDIA's next release, did receivables or inventory grow materially faster than sales? What would you ask management? |
-| Bitcoin | What share of tracked BTC supply is underwater, and how has that changed in 30 days? |
+---
 
-## MCP tools
-
-Use `metrics_search` to check a field's definition, unit and historical coverage. Pass its ID to `metrics_query` to retrieve observations for one or more securities.
-
-To compare Apple and Microsoft on trailing P/E, ROE and operating margin, use these `tools/call` parameters.
-
-```json
-{
-  "name": "metrics_query",
-  "arguments": {
-    "symbols": ["AAPL", "MSFT"],
-    "metrics": [
-      "price_to_earnings_ratio_ttm",
-      "return_on_equity_ttm",
-      "operating_profit_margin_ttm"
-    ]
-  }
-}
-```
-
-For lists and events, pass a collection ID in the same `metrics` array.
-
-| Collection | ID |
-| --- | --- |
-| Insider transactions | `insider_trades` |
-| Corporate actions and market events | `market_calendar` |
-| News | `company_news` |
-| ETF constituents | `etf_holdings` |
-| ETF allocation | `etf_allocation` |
-| Related ETFs | `etf_related` |
-| Security lookup | `symbol_search` |
-
-For `market_calendar`, set `kind` to `earnings`, `economic`, `dividend`, `split` or `ipo`. This example requests stock split events for NVIDIA in 2024.
-
-```json
-{
-  "name": "metrics_query",
-  "arguments": {
-    "metrics": ["market_calendar"],
-    "kind": "split",
-    "symbols": ["NVDA"],
-    "time_range": {"from": "2024-01-01", "to": "2024-12-31"}
-  }
-}
-```
-
-[Full MCP tool reference](https://docs.ainvest.com/docs/financial-data-mcp/tools)
-
-## Frequently asked questions
+## FAQ
 
 <details>
 <summary>Can I use this for a historical backtest?</summary>
@@ -227,8 +276,13 @@ The server excludes real-time exchange quotes and OHLCV bars. See the security's
 
 </details>
 
-Financial data is for research purposes. Free access does not grant redistribution rights.
+---
 
 ## Support
 
-Email [support@ainvest.com](mailto:support@ainvest.com) with your MCP client, the time of the request including time zone, and a redacted example. Omit credentials, account details and OAuth callback URLs.
+Financial data is for research purposes. Free access does not grant redistribution rights.
+
+For issues or questions, email [support@ainvest.com](mailto:support@ainvest.com) with:
+- Your MCP client
+- The time of the request including time zone
+- A redacted example (omit credentials, account details, and OAuth callback URLs)

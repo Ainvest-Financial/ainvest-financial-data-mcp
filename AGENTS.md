@@ -16,7 +16,7 @@ Only change client settings for an explicit setup request. Preserve unrelated co
 
 ## Maintain the package
 
-- Keep the plugin and skill name `ainvest-financial-data`, marketplace `ainvest` and MCP server key `ainvest-finance-data` distinct.
+- Keep the plugin, skill, and default MCP server key unified as `ainvest-financial-data`, and the marketplace name as `ainvest`. Existing client configs using the legacy alias `ainvest-finance-data` should still be reused rather than duplicated.
 - Keep installation decisions and verification steps in INSTALL.md. Check README quick-start commands against it.
 - When changing the endpoint, check .mcp.json, all three client examples, documentation and encoded install links.
 - Check local links and configuration syntax. For packaging changes, test discovery in an isolated client. An offline example cannot verify live access.
