@@ -1,8 +1,22 @@
 # AInvest Financial Data
 
-This repository distributes a skill and a remote MCP connection. No local data server or build is required.
+This repository distributes a research skill and a read-only remote MCP connection. No local server or build is required.
 
-- For an installation request, follow [INSTALL.md](INSTALL.md). Reading or editing this repository alone does not authorize changes to client settings.
-- For financial research, follow [SKILL.md](skills/ainvest-financial-data/SKILL.md) and load references as needed.
-- Keep the plugin and skill name `ainvest-financial-data`. Preserve the existing MCP server key `ainvest-finance-data` in client examples.
-- When changing the endpoint, check the root MCP configuration, all three client examples and README installation links. Keep credentials out of this repository.
+## Choose the task
+
+| User request | Action |
+| --- | --- |
+| Install AInvest | Follow [INSTALL.md](INSTALL.md). Check the target client, scope, existing connections and skills first. |
+| Add the skill to an existing connection | [Install only the skill](INSTALL.md#install-the-skill-separately). Reuse the server even if its name differs. |
+| Test or diagnose an installation | Follow [Verify](INSTALL.md#verify). Report skill discovery, tool availability and the live query separately. |
+| Research financial data | Follow [SKILL.md](skills/ainvest-financial-data/SKILL.md). Load only relevant references. If the connection is missing, explain what is unavailable and offer setup. |
+| Review or edit this repository | Keep client settings unchanged. Check the affected files as described below. |
+
+Only change client settings for an explicit setup request. Preserve unrelated configuration. Let the user complete OAuth in the client. Never request credentials in chat or record tokens or callback URLs.
+
+## Maintain the package
+
+- Keep the plugin and skill name `ainvest-financial-data`, marketplace `ainvest` and MCP server key `ainvest-finance-data` distinct.
+- Keep installation decisions and verification steps in INSTALL.md. Check README quick-start commands against it.
+- When changing the endpoint, check .mcp.json, all three client examples, documentation and encoded install links.
+- Check local links and configuration syntax. For packaging changes, test discovery in an isolated client. An offline example cannot verify live access.

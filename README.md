@@ -7,75 +7,63 @@
   </a>
 </p>
 
-# AInvest Financial Data MCP
+# AInvest Financial Data MCP & Agent Skill
 
-[AInvest](https://www.ainvest.com/) gives AI assistants read-only access to **1,800+ financial indicators** across US stocks, ETFs, macroeconomics, government bonds and crypto. Compare earnings with analyst estimates, look up insider trades or check how much of an ETF is invested in a single company.
+[AInvest](https://www.ainvest.com/) gives AI assistants read-only access to **1,800+ financial indicators** across US stocks, ETFs, macroeconomics, government bonds and crypto. The [research skill](skills/ainvest-financial-data/SKILL.md) helps your agent choose metrics, compare matching fiscal periods and cite sources.
 
-[Installation](#installation) · [Featured Financial Metrics](#featured-financial-metrics) · [Research examples](#research-examples) · [Tool reference](https://docs.ainvest.com/docs/financial-data-mcp/tools)
+[Installation](#installation) · [Research examples](#research-examples) · [Featured financial metrics](#featured-financial-metrics) · [Tool reference](https://docs.ainvest.com/docs/financial-data-mcp/tools)
 
 ## Installation
 
-**For agents** — Follow the [installation guide](INSTALL.md) to set up the MCP connection and the [AInvest Financial Data skill](skills/ainvest-financial-data/SKILL.md) together. The skill covers metric selection, period alignment, research workflows and source links.
-
-> Install AInvest Financial Data from this repository for my current client. Follow INSTALL.md, preserve my existing settings, and verify the connection with the Apple gross margin query.
-
-For MCP access alone, use one of the options below. Skip this step if your plugin already provides the connection.
-
-Access is free with an AInvest account. Usage limits apply. You need an MCP client that supports remote connections over Streamable HTTP and OAuth.
-
-**Server URL**
+**Ask your agent to install AInvest.** Paste this into a client that can read GitHub and manage its settings.
 
 ```text
-https://open.ainvest.com/mcp
+Install AInvest Financial Data for my current client from
+https://github.com/Ainvest-Financial/ainvest-financial-data-mcp
+
+Follow INSTALL.md. Set up the MCP connection and research skill where supported.
+Reuse existing connections and preserve my settings. Guide me through OAuth.
+Verify the skill and tools, then query Apple's latest reported quarterly gross
+margin. Show the fiscal quarter, percentage, metric ID and source.
 ```
 
-1. In your client’s settings, add a remote MCP server named `ainvest-finance-data`.
-2. Paste the URL above. If your client asks for a transport, select **Streamable HTTP**.
-3. Connect and sign in to AInvest when prompted. Review the requested permissions and select **Allow**.
+Access is free with an AInvest account. Usage limits apply. Complete OAuth in your client.
 
-**Try your first query**
+**Already connected?** [Add only the skill](INSTALL.md#install-the-skill-separately). If both components are present, [verify the installation](INSTALL.md#verify).
 
-> Use AInvest to find Apple’s latest reported quarterly gross margin. Show the fiscal quarter, the margin as a percentage and the metric ID.
+### Install the full plugin
 
-### Or ask your coding agent
+For a new setup, choose one client. Both plugins include the MCP connection and the skill.
 
-If your agent can edit MCP settings, paste this into the chat.
-
-> Add AInvest as a remote MCP server at `https://open.ainvest.com/mcp` using Streamable HTTP, prompt me to sign in if needed, then use AInvest to find Apple’s latest reported quarterly gross margin and fiscal quarter.
-
-### Claude Code
-
-For the skill and MCP together, run this inside Claude Code 2.1.275+ once the plugin is available on the repository's default branch:
+**Claude Code** — Run inside Claude Code 2.1.275+ and open `/mcp` to sign in.
 
 ```text
 /plugin install ainvest-financial-data --marketplace Ainvest-Financial/ainvest-financial-data-mcp
 ```
 
-For a local checkout, follow [INSTALL.md](INSTALL.md). For MCP alone:
+**Codex CLI** — Run in your terminal, then start a new session.
 
 ```sh
-claude mcp add --transport http ainvest-finance-data --scope user https://open.ainvest.com/mcp
+codex plugin marketplace add Ainvest-Financial/ainvest-financial-data-mcp
+codex plugin add ainvest-financial-data@ainvest
+codex mcp login ainvest-finance-data
 ```
 
-This adds AInvest across your projects. If prompted, open `/mcp` in Claude Code and select `ainvest-finance-data` to sign in.
+For local checkouts or clients without plugin support, follow [INSTALL.md](INSTALL.md).
 
-### Codex CLI
+### MCP connection only
 
-```sh
-codex mcp add ainvest-finance-data --url https://open.ainvest.com/mcp
-```
-
-If you still need to sign in, run `codex mcp login ainvest-finance-data`.
-
-### Cursor and VS Code
+Use these buttons for the data connection alone. In a client with skill support, you can [add the skill separately](INSTALL.md#install-the-skill-separately).
 
 [![Add to Cursor](assets/add-to-cursor.svg)](https://cursor.com/en/install-mcp?name=ainvest-finance-data&config=eyJ1cmwiOiJodHRwczovL29wZW4uYWludmVzdC5jb20vbWNwIn0%3D) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest-finance-data&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fopen.ainvest.com%2Fmcp%22%7D)
 
-Confirm the server details in your editor, then sign in to AInvest when prompted.
+For manual setup, add `ainvest-finance-data` at `https://open.ainvest.com/mcp` using Streamable HTTP and OAuth. See [client-specific instructions](INSTALL.md#mcp-connection-only) or the [AInvest setup guide](https://docs.ainvest.com/docs/financial-data-mcp).
 
-**Manual setup in Cursor** — [View mcp.json](examples/cursor/mcp.json). For a new setup, copy the file to `~/.cursor/mcp.json`. If you already have servers configured, merge only the `ainvest-finance-data` entry into your existing `mcpServers` object. Use either the install button or the manual setup.
+### Try your first query
 
-[AInvest setup guide](https://docs.ainvest.com/docs/financial-data-mcp) · [Run an offline earnings example](#apple-earnings-bridge)
+> Use AInvest to find Apple's latest reported quarterly gross margin. Show the fiscal quarter, percentage, metric ID and source.
+
+[Verify the result](INSTALL.md#verify) · [Compare companies and explore other questions](#research-examples) · [Run an offline earnings example](#apple-earnings-bridge)
 
 ## Featured Financial Metrics
 

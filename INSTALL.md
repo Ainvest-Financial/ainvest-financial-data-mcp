@@ -1,14 +1,33 @@
 # Install AInvest Financial Data
 
-Use the client's native plugin flow when available. Choose one connection method per client. The skill provides research instructions. Live queries require the remote MCP connection and an AInvest account.
+The MCP connection provides read-only financial data. The skill guides research and interpretation. Live queries require an AInvest account and OAuth.
 
-## Before installing
+## Choose a setup
 
-Identify the target client and requested scope. Ask if the target is ambiguous. Check enabled plugins and configured servers for `https://open.ainvest.com/mcp`, including aliases. Reuse an existing connection and add only the missing skill. If the name points elsewhere, resolve the conflict with the user before replacing anything.
+Identify the client and requested scope. Ask if the target is ambiguous. Check enabled plugins, skills and configured servers for `https://open.ainvest.com/mcp`, including aliases. Preserve unrelated settings. If a name points elsewhere, resolve the conflict with the user before replacing anything.
 
-## Claude Code
+| Already present | Next step |
+| --- | --- |
+| Both components | [Verify](#verify) without reinstalling. |
+| MCP only | Reuse the connection. [Add the skill](#install-the-skill-separately) if requested. |
+| Skill only | [Connect MCP](#mcp-connection-only). |
+| Neither | Install the [full plugin](#full-plugin) if supported. Otherwise [connect MCP](#mcp-connection-only) and add the skill where supported. |
 
-From the repository root, test the plugin for one session with `claude --plugin-dir .`. For a persistent installation from a local checkout, run these commands inside Claude Code from that directory:
+For a request limited to MCP, skip skill installation. If the client cannot change settings, show the relevant steps and report what remains unverified.
+
+## Full plugin
+
+Choose GitHub or a local checkout. For local commands, work from the directory containing this file. Skip marketplace registration if the same source is registered. Do not add another MCP connection after installing a plugin.
+
+### Claude Code
+
+In Claude Code 2.1.275+ install directly from GitHub:
+
+```text
+/plugin install ainvest-financial-data --marketplace Ainvest-Financial/ainvest-financial-data-mcp
+```
+
+Alternatively, from a local checkout run these commands inside Claude Code:
 
 ```text
 /plugin marketplace add .
@@ -16,36 +35,35 @@ From the repository root, test the plugin for one session with `claude --plugin-
 /reload-plugins
 ```
 
-The plugin includes the root [.mcp.json](.mcp.json) and the skill. Open `/mcp` to authenticate. For MCP alone, merge the [project example](examples/claude-code/.mcp.json) into the target project's `.mcp.json`.
+For a single local test session, launch `claude --plugin-dir .` instead. Open `/mcp` to authenticate, then [verify](#verify).
 
-## Codex
+### Codex
 
-The [Codex manifest](.codex-plugin/plugin.json) bundles the skill and MCP configuration for plugin hosts. From the repository root with Codex CLI 0.177.4, install the plugin with:
+Run in a terminal (tested with Codex CLI 0.177.4). For a local checkout, replace the first command with `codex plugin marketplace add "$PWD"`.
 
 ```sh
-codex plugin marketplace add "$PWD"
+codex plugin marketplace add Ainvest-Financial/ainvest-financial-data-mcp
 codex plugin add ainvest-financial-data@ainvest
 codex mcp login ainvest-finance-data
 ```
 
-Check `codex plugin list` and `codex mcp list`, then start a new session. Skip the direct setup below.
+Check `codex plugin list` and `codex mcp list`, then start a new session and [verify](#verify).
 
-Alternatively, for a direct user installation without a marketplace, install the skill as described below and register the server once:
+## MCP connection only
 
-```sh
-codex mcp add ainvest-finance-data --url https://open.ainvest.com/mcp
-codex mcp login ainvest-finance-data
-```
+Choose one method for the intended scope. Review permissions and sign in with AInvest in your client.
 
-Alternatively, merge the [TOML example](examples/codex/config.toml) into `~/.codex/config.toml` and run the login command. Start a new session to discover the skill.
+- **Claude Code** — For user scope run `claude mcp add --transport http ainvest-finance-data --scope user https://open.ainvest.com/mcp`. For project scope merge the [server entry](examples/claude-code/.mcp.json) into the target project's `.mcp.json`. Open `/mcp` to authenticate.
+- **Codex** — Run `codex mcp add ainvest-finance-data --url https://open.ainvest.com/mcp` or merge the [TOML example](examples/codex/config.toml) into `~/.codex/config.toml`. Then run `codex mcp login ainvest-finance-data`.
+- **Cursor** — Merge the [server entry](examples/cursor/mcp.json) into `~/.cursor/mcp.json` or the project's `.cursor/mcp.json`.
+- **Cursor or VS Code** — The [install buttons](README.md#mcp-connection-only) are an alternative to manual setup. Review the server details before confirming.
+- **Other clients** — Add `ainvest-finance-data` using Streamable HTTP at `https://open.ainvest.com/mcp` with OAuth.
 
-## Cursor and other clients
-
-For Cursor, merge the [server entry](examples/cursor/mcp.json) into `~/.cursor/mcp.json` or the project's `.cursor/mcp.json`. For other clients, add `ainvest-finance-data` using Streamable HTTP at `https://open.ainvest.com/mcp` with OAuth. Preserve unrelated settings.
+If requested, add the skill below. Otherwise go to [Verify](#verify).
 
 ## Install the skill separately
 
-Copy the entire [ainvest-financial-data directory](skills/ainvest-financial-data/) into the client's skills directory. Keep its references, scripts and agents folder together. For user scope, use `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Cursor. Compare any existing copy before updating it. If the client lacks skill support, use the linked instructions directly.
+From a local checkout or extracted repository archive, copy the entire [ainvest-financial-data directory](skills/ainvest-financial-data/) into the client's skills directory. Keep its references, scripts and agents folder together. For user scope, use `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Cursor. Compare any existing copy before updating it. Reload the client or start a new session. If the client lacks skill support, use the linked instructions directly.
 
 ## Verify
 
