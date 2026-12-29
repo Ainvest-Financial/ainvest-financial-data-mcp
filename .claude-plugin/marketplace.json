@@ -1,0 +1,15 @@
+{
+  "name": "ainvest",
+  "owner": {
+    "name": "AInvest"
+  },
+  "plugins": [
+    {
+      "name": "ainvest-financial-data",
+      "source": "./"
+    }
+  ],
+  "metadata": {
+    "description": "AInvest financial data plugins for research."
+  }
+}

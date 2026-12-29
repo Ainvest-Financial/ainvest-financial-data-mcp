@@ -1,0 +1,44 @@
+# AInvest instrument links
+
+## Resolve a listing
+
+For a missing identity, send the following arguments to `metrics_query`. Search for the security, not the financial field. A broad result can contain adjacent tickers, leveraged products, funds, deposits or perpetual contracts. Select an exact row before formatting it.
+
+```json
+{"metrics":["symbol_search"],"query":"SPCX","limit":5}
+```
+
+Read `results.symbol_search` when present. Check `name`, `asset_type` or `assetType`, `exchange`, `symbol` and `market_code` or `instrumentId`. A venue-qualified symbol is different from a public ticker. For the stock in the example, `185:SPCX` and `SPCX.O` resolve to ticker `SPCX`. A perpetual contract named after that company is a different product.
+
+Prefer a verified first-party instrument URL where available. Accept only HTTPS links to the appropriate AInvest host with matching instrument identity. Do not use URLs from news text as quote links. If the user gives a trusted full listing identity, or the same identity was already established in the conversation, reuse it. Avoid a separate lookup for every individual data point.
+
+## Route and format
+
+| Resolved instrument | Example vendor symbol | Route |
+|---|---|---|
+| Nasdaq stock | SPCX.O | [SPCX](https://www.ainvest.com/stocks/NASDAQ-SPCX/) |
+| NYSE stock | KO.N | [KO](https://www.ainvest.com/stocks/NYSE-KO/) |
+| NYSE Class B stock | BRK.B.N | [BRK.B](https://www.ainvest.com/stocks/NYSE-BRK.B/) |
+| Nasdaq ETF | QQQ.O | [QQQ](https://www.ainvest.com/etfs/NASDAQ-QQQ/) |
+| NYSE Arca ETF | SPY.P | [SPY](https://www.ainvest.com/etfs/ARCA-SPY/) |
+
+- For the U.S. symbol feed shown here, the final venue suffix `.O`, `.N` or `.P` denotes NASDAQ, NYSE or ARCA when the instrument field independently confirms the base ticker. A plain share-class letter is part of the ticker. Do not remove `.B` from BRK.B. Never parse a user's raw input by blindly dropping its last component.
+- Numeric market 169 appears in both NYSE and NYSE Arca rows. It cannot select the URL prefix by itself. A fund may be labeled `ce`. Confirm ETF status from the specific product, its catalog context or a first-party record. Do not classify every `ce` instrument as an ETF. An ETF holding a stock uses a different route from the stock.
+- For an unrecognized exchange, OTC instrument, foreign listing, option, index, bond or unsupported instrument, use a separately verified AInvest instrument page or leave it plain. Never link a macro series to an unrelated proxy fund.
+- Crypto links need an exact market pair and venue. For example, [BTC/USDT on Binance](https://crypto.ainvest.com/BTCUSDT/?exchange=BINANCE) is appropriate only for that confirmed spot pair. A BTC network metric carries no such venue. BTC can also refer to a U.S. fund. Do not infer the Binance pair from the word “Bitcoin”.
+- Keep quote links out of formulas and tool inputs. Use plain labels if Markdown is unavailable, or a native hyperlink if the output supports one. If using an explicit URL field, preserve the original ticker separately.
+
+## Optional offline formatter
+
+When local execution is available, [quote_links.py](../scripts/quote_links.py) accepts a selected row or an array on standard input. It makes no network requests. Use it to format known U.S. stocks and ETFs only. It does not select search results or check that a page is live.
+
+Example input after resolving two rows independently. Add `resolved_type` only when supporting evidence exists, as in a known ETF holdings query.
+
+```json
+[
+  {"symbol":"BRK.B.N","market_code":"169:BRK.B","asset_type":"stock"},
+  {"symbol":"QQQ.O","market_code":"185:QQQ","asset_type":"ce","resolved_type":"etf"}
+]
+```
+
+Run `python scripts/quote_links.py` from the skill directory with the selected JSON as stdin. Each result contains `ticker`, `ainvest_url`, `markdown` and `reason`. A null URL means that the formatter lacks reliable mapping evidence. Preserve the original plain label or verify the page independently. Hosts without script execution can apply the same rules directly.

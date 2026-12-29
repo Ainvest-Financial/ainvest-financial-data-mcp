@@ -15,6 +15,12 @@
 
 ## Installation
 
+**For agents** — Follow the [installation guide](INSTALL.md) to set up the MCP connection and the [AInvest Financial Data skill](skills/ainvest-financial-data/SKILL.md) together. The skill covers metric selection, period alignment, research workflows and source links.
+
+> Install AInvest Financial Data from this repository for my current client. Follow INSTALL.md, preserve my existing settings, and verify the connection with the Apple gross margin query.
+
+For MCP access alone, use one of the options below. Skip this step if your plugin already provides the connection.
+
 Access is free with an AInvest account. Usage limits apply. You need an MCP client that supports remote connections over Streamable HTTP and OAuth.
 
 **Server URL**
@@ -38,6 +44,14 @@ If your agent can edit MCP settings, paste this into the chat.
 > Add AInvest as a remote MCP server at `https://open.ainvest.com/mcp` using Streamable HTTP, prompt me to sign in if needed, then use AInvest to find Apple’s latest reported quarterly gross margin and fiscal quarter.
 
 ### Claude Code
+
+For the skill and MCP together, run this inside Claude Code 2.1.275+ once the plugin is available on the repository's default branch:
+
+```text
+/plugin install ainvest-financial-data --marketplace Ainvest-Financial/ainvest-financial-data-mcp
+```
+
+For a local checkout, follow [INSTALL.md](INSTALL.md). For MCP alone:
 
 ```sh
 claude mcp add --transport http ainvest-finance-data --scope user https://open.ainvest.com/mcp

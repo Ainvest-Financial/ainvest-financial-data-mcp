@@ -1,0 +1,6 @@
+{
+  "name": "ainvest-financial-data",
+  "description": "Research stocks, ETFs, macroeconomics, bonds and crypto with the read-only AInvest MCP and financial data skill.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

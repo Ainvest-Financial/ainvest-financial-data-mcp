@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ainvest-finance-data": {
+      "type": "http",
+      "url": "https://open.ainvest.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AInvest Financial Data"
+  short_description: "Research stocks, ETFs and macro data with AInvest"
+  default_prompt: "Use $ainvest-financial-data to compare Apple and Microsoft on trailing P/E and ROE, including units and linked tickers."
