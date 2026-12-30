@@ -25,7 +25,7 @@ This repository distributes the remote MCP connection and research skill with **
 | **Research skill** | `ainvest-financial-data` | Guides metric lookup, period alignment, quote/news linking, and citations |
 | **Plugin marketplace** | `ainvest` | Bundles both components for Claude Code and Codex CLI |
 
-- **Access:** Free with an AInvest account (usage limits apply). Authenticate via OAuth in your client.
+- **Access:** Free with an AInvest account (`tools/call` rate limits apply: 30 requests/minute and 600 requests/hour per caller). Authenticate via OAuth in your client.
 - **Scope:** Read-only research data. Excludes real-time exchange quotes, OHLCV bars, order placement, and private brokerage accounts.
 
 ---
@@ -133,7 +133,7 @@ Already connected? Run this prompt (see [INSTALL.md#verify](INSTALL.md#verify) f
 
 ## MCP Tools
 
-The server exposes two tools. Use `metrics_search` to check a field's definition, unit, and historical coverage, then pass its ID to `metrics_query` to retrieve values.
+The server exposes two tools. Use `metrics_search` to check a field's definition, structured unit (`currency`/`unit`), and historical coverage, then pass its ID to `metrics_query` to retrieve values. Pass bare tickers by default (`AAPL`, `MSFT`, `BTC`), or canonical `MARKET:CODE` identifiers (`US`, `OPT`, `HK`, `CN`, `CRYPTO`, `FX`, `FUT`, `INDEX` — e.g. `US:RY`, `HK:00700`, `CN:600519`, `CRYPTO:BTC-USD`) for disambiguation or non-US listings.
 
 See the [full MCP tool reference](https://docs.ainvest.com/docs/financial-data-mcp/tools) for complete schemas.
 

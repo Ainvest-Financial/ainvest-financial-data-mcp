@@ -8,7 +8,7 @@ For a missing identity, send the following arguments to `metrics_query`. Search 
 {"metrics":["symbol_search"],"query":"SPCX","limit":5}
 ```
 
-Read `results.symbol_search` when present. Check `name`, `asset_type` or `assetType`, `exchange`, `symbol` and `market_code` or `instrumentId`. A venue-qualified symbol is different from a public ticker. For the stock in the example, `185:SPCX` and `SPCX.O` resolve to ticker `SPCX`. A perpetual contract named after that company is a different product.
+Read `results.symbol_search` when present. Check `name`, `asset_type` or `assetType`, `exchange`, `symbol`, `market` and `instrument`. The MCP server normalizes listings to canonical `MARKET:CODE` identifiers (`US`, `OPT`, `HK`, `CN`, `CRYPTO`, `FX`, `FUT`, `INDEX`) and neither returns nor accepts internal numeric vendor market prefixes. For the stock in the example, `instrument: "US:SPCX"` with `exchange: "NASDAQ"` (or vendor symbol `SPCX.O`) resolves to ticker `SPCX`. A perpetual contract named after that company is a different product.
 
 Prefer a verified first-party instrument URL where available. Accept only HTTPS links to the appropriate AInvest host with matching instrument identity. Do not use URLs from news text as quote links. If the user gives a trusted full listing identity, or the same identity was already established in the conversation, reuse it. Avoid a separate lookup for every individual data point.
 
@@ -23,7 +23,7 @@ Prefer a verified first-party instrument URL where available. Accept only HTTPS 
 | NYSE Arca ETF | SPY.P | [SPY](https://www.ainvest.com/etfs/ARCA-SPY/) |
 
 - For the U.S. symbol feed shown here, the final venue suffix `.O`, `.N` or `.P` denotes NASDAQ, NYSE or ARCA when the instrument field independently confirms the base ticker. A plain share-class letter is part of the ticker. Do not remove `.B` from BRK.B. Never parse a user's raw input by blindly dropping its last component.
-- Numeric market 169 appears in both NYSE and NYSE Arca rows. It cannot select the URL prefix by itself. A fund may be labeled `ce`. Confirm ETF status from the specific product, its catalog context or a first-party record. Do not classify every `ce` instrument as an ETF. An ETF holding a stock uses a different route from the stock.
+- Canonical market `US` covers NASDAQ, NYSE and NYSE Arca. It cannot select the URL venue prefix by itself — confirm `exchange` (or an explicit venue suffix) before building the URL. A fund may be labeled `ce`. Confirm ETF status from the specific product, its catalog context or a first-party record. Do not classify every `ce` instrument as an ETF. An ETF holding a stock uses a different route from the stock.
 - For an unrecognized exchange, OTC instrument, foreign listing, option, index, bond or unsupported instrument, use a separately verified AInvest instrument page or leave it plain. Never link a macro series to an unrelated proxy fund.
 - Crypto links need an exact market pair and venue. For example, [BTC/USDT on Binance](https://crypto.ainvest.com/BTCUSDT/?exchange=BINANCE) is appropriate only for that confirmed spot pair. A BTC network metric carries no such venue. BTC can also refer to a U.S. fund. Do not infer the Binance pair from the word “Bitcoin”.
 - Keep quote links out of formulas and tool inputs. Use plain labels if Markdown is unavailable, or a native hyperlink if the output supports one. If using an explicit URL field, preserve the original ticker separately.
@@ -36,8 +36,8 @@ Example input after resolving two rows independently. Add `resolved_type` only w
 
 ```json
 [
-  {"symbol":"BRK.B.N","market_code":"169:BRK.B","asset_type":"stock"},
-  {"symbol":"QQQ.O","market_code":"185:QQQ","asset_type":"ce","resolved_type":"etf"}
+  {"symbol":"BRK.B","instrument":"US:BRK.B","market":"US","exchange":"NYSE","assetType":"stock"},
+  {"symbol":"QQQ","instrument":"US:QQQ","market":"US","exchange":"NASDAQ","assetType":"ce","resolved_type":"etf"}
 ]
 ```
 

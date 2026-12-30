@@ -42,6 +42,8 @@ def render(row):
             continue
         if prefix in NUMBERS:
             numbers.add(prefix)
+        elif prefix == "US":
+            continue
         elif venue(prefix):
             venues.add(venue(prefix))
         else:
