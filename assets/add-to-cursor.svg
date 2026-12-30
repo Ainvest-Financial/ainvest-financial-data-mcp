@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="142" height="36" viewBox="0 0 142 36" role="img" aria-label="Add to Cursor">
-  <title>Add to Cursor</title>
-  <rect x="0.5" y="0.5" width="141" height="35" rx="7" fill="#20242b" stroke="#565e6b"/>
-  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
-    <path d="M20 10v10m-4-4 4 4 4-4M13 21v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/>
-  </g>
-  <text x="36" y="23" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#fff">Add to Cursor</text>
-</svg>

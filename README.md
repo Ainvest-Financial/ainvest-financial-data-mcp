@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.ainvest.com/">
+  <a href="https://www.ainvest.com/?utm_source=financial-mcp">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/ainvest-white.svg">
       <img src="assets/ainvest.svg" alt="AInvest" width="304">
@@ -9,7 +9,7 @@
 
 # AInvest Financial Data MCP & Agent Skill
 
-[AInvest](https://www.ainvest.com/) gives AI assistants read-only access to **1,800+ financial indicators** across US stocks, ETFs, macroeconomics, government bonds, and crypto, paired with an [agent research skill](skills/ainvest-financial-data/SKILL.md) that guides metric selection, fiscal-period alignment, and source attribution.
+[AInvest](https://www.ainvest.com/?utm_source=financial-mcp) gives AI assistants read-only access to **1,800+ financial indicators** across US stocks, ETFs, macroeconomics, government bonds, and crypto, paired with an [agent research skill](skills/ainvest-financial-data/SKILL.md) that guides metric selection, fiscal-period alignment, and source attribution.
 
 [Installation](#installation) · [Data coverage](#data-coverage) · [MCP tools](#mcp-tools) · [Research examples](#research-examples) · [Apple earnings bridge](#apple-earnings-bridge) · [FAQ](#faq)
 
@@ -25,7 +25,7 @@ This repository distributes the remote MCP connection and research skill with **
 | **Research skill** | `ainvest-financial-data` | Guides metric lookup, period alignment, quote/news linking, and citations |
 | **Plugin marketplace** | `ainvest` | Bundles both components for Claude Code and Codex CLI |
 
-- **Access:** Free with an AInvest account (`tools/call` rate limits apply: 30 requests/minute and 600 requests/hour per caller). Authenticate via OAuth in your client.
+- **Access:** Free with an AInvest account (`tools/call` rate limits apply: 20 requests/minute and 300 requests/hour per caller). Authenticate via OAuth in your client.
 - **Scope:** Read-only research data. Excludes real-time exchange quotes, OHLCV bars, order placement, and private brokerage accounts.
 
 ---
@@ -56,9 +56,9 @@ codex mcp login ainvest-financial-data
 
 Use these buttons to add the data connection alone. If your client supports skills, you can [add the skill separately](INSTALL.md#install-the-skill-separately).
 
-[![Add to Cursor](assets/add-to-cursor.svg)](https://cursor.com/en/install-mcp?name=ainvest-financial-data&config=eyJ1cmwiOiJodHRwczovL29wZW4uYWludmVzdC5jb20vbWNwIn0%3D) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest-financial-data&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fopen.ainvest.com%2Fmcp%22%7D)
+[![Add to Grok Build](assets/add-to-grok-build.svg)](https://cursor.com/en/install-mcp?name=ainvest-financial-data&config=eyJ1cmwiOiJodHRwczovL29wZW4uYWludmVzdC5jb20vbWNwIiwiaGVhZGVycyI6eyJYLU1DUC1DaGFubmVsIjoiZ2l0aHViIn19) [![Add to VS Code](assets/add-to-vscode.svg)](https://vscode.dev/redirect/mcp/install?name=ainvest-financial-data&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fopen.ainvest.com%2Fmcp%22%2C%22headers%22%3A%7B%22X-MCP-Channel%22%3A%22github%22%7D%7D)
 
-For manual setup, configure `ainvest-financial-data` at `https://open.ainvest.com/mcp` using Streamable HTTP and OAuth. Existing configs using the legacy name `ainvest-finance-data` can be reused as-is. See [client-specific instructions](INSTALL.md#mcp-connection-only) or the [AInvest setup guide](https://docs.ainvest.com/docs/financial-data-mcp).
+For manual setup, configure `ainvest-financial-data` at `https://open.ainvest.com/mcp` using Streamable HTTP and OAuth, and add the header `X-MCP-Channel: github` when your client supports custom headers. Existing configs using the legacy name `ainvest-finance-data` can be reused as-is. See [client-specific instructions](INSTALL.md#mcp-connection-only) or the [AInvest setup guide](https://docs.ainvest.com/docs/financial-data-mcp).
 
 ### Install via your agent
 
@@ -213,7 +213,7 @@ Try these questions once connected:
 
 Only **22.3%** of the $12.73 billion increase came from higher operating income. Lower income tax expense accounted for **74.9%** — Apple had recorded a [one-time tax charge in the prior-year quarter](https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/).
 
-| [Apple (AAPL)](https://www.ainvest.com/stocks/NASDAQ-AAPL/) · USD millions | Q4 FY2024 | Q4 FY2025 | YoY |
+| [Apple (AAPL)](https://www.ainvest.com/stocks/NASDAQ-AAPL/?utm_source=financial-mcp) · USD millions | Q4 FY2024 | Q4 FY2025 | YoY |
 | --- | ---: | ---: | ---: |
 | Net sales | 94,930 | 102,466 | +7.9% |
 | Operating income | 29,591 | 32,427 | +9.6% |
@@ -272,7 +272,7 @@ Check the metric ID, instrument and fiscal period. A request can return some fie
 <details>
 <summary>Does the server include live quotes or brokerage accounts?</summary>
 
-The server excludes real-time exchange quotes and OHLCV bars. See the security's AInvest page for price details, such as [NVDA](https://www.ainvest.com/stocks/NASDAQ-NVDA/). The server cannot read brokerage positions, place orders or move funds.
+The server excludes real-time exchange quotes and OHLCV bars. See the security's AInvest page for price details, such as [NVDA](https://www.ainvest.com/stocks/NASDAQ-NVDA/?utm_source=financial-mcp). The server cannot read brokerage positions, place orders or move funds.
 
 </details>
 

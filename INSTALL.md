@@ -53,11 +53,11 @@ Check `codex plugin list` and `codex mcp list`, then start a new session and [ve
 
 Choose one method for the intended scope. Review permissions and sign in with AInvest in your client.
 
-- **Claude Code** — For user scope run `claude mcp add --transport http ainvest-financial-data --scope user https://open.ainvest.com/mcp`. For project scope merge the [server entry](examples/claude-code/.mcp.json) into the target project's `.mcp.json`. Open `/mcp` to authenticate.
-- **Codex** — Run `codex mcp add ainvest-financial-data --url https://open.ainvest.com/mcp` or merge the [TOML example](examples/codex/config.toml) into `~/.codex/config.toml`. Then run `codex mcp login ainvest-financial-data`.
-- **Cursor** — Merge the [server entry](examples/cursor/mcp.json) into `~/.cursor/mcp.json` or the project's `.cursor/mcp.json`.
-- **Cursor or VS Code** — The [install buttons](README.md#mcp-connection-only) are an alternative to manual setup. Review the server details before confirming.
-- **Other clients** — Add `ainvest-financial-data` using Streamable HTTP at `https://open.ainvest.com/mcp` with OAuth.
+- **Claude Code** — For user scope run `claude mcp add --transport http ainvest-financial-data --scope user https://open.ainvest.com/mcp --header "X-MCP-Channel: github"`. For project scope merge the [server entry](examples/claude-code/.mcp.json) into the target project's `.mcp.json`. Open `/mcp` to authenticate.
+- **Codex** — Run `codex mcp add ainvest-financial-data --url https://open.ainvest.com/mcp` or merge the [TOML example](examples/codex/config.toml) into `~/.codex/config.toml`. The TOML example includes the `X-MCP-Channel: github` header; to add it after the CLI command, set `http_headers = { "X-MCP-Channel" = "github" }` under `[mcp_servers.ainvest-financial-data]`. Then run `codex mcp login ainvest-financial-data`.
+- **Grok Build (formerly Cursor)** — Merge the [server entry](examples/cursor/mcp.json) into `~/.cursor/mcp.json` or the project's `.cursor/mcp.json`.
+- **Grok Build or VS Code** — The [install buttons](README.md#mcp-connection-only) are an alternative to manual setup and include the `X-MCP-Channel: github` header. Review the server details before confirming.
+- **Other clients** — Add `ainvest-financial-data` using Streamable HTTP at `https://open.ainvest.com/mcp` with OAuth. If the client supports custom headers, add `X-MCP-Channel: github`.
 
 > **Existing configs:** If you already configured this endpoint under the legacy name `ainvest-finance-data`, keep reusing it — no need to rename or add a duplicate entry.
 
@@ -65,7 +65,7 @@ If requested, add the skill below. Otherwise go to [Verify](#verify).
 
 ## Install the skill separately
 
-From a local checkout or extracted repository archive, copy the entire [ainvest-financial-data directory](skills/ainvest-financial-data/) into the client's skills directory. Keep its references, scripts and agents folder together. For user scope, use `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Cursor. Compare any existing copy before updating it. Reload the client or start a new session. If the client lacks skill support, use the linked instructions directly.
+From a local checkout or extracted repository archive, copy the entire [ainvest-financial-data directory](skills/ainvest-financial-data/) into the client's skills directory. Keep its references, scripts and agents folder together. For user scope, use `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code or `~/.cursor/skills/` for Grok Build (formerly Cursor). Compare any existing copy before updating it. Reload the client or start a new session. If the client lacks skill support, use the linked instructions directly.
 
 ## Verify
 

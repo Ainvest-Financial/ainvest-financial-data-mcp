@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "ainvest-financial-data": {
-      "url": "https://open.ainvest.com/mcp"
+      "url": "https://open.ainvest.com/mcp",
+      "headers": {
+        "X-MCP-Channel": "github"
+      }
     }
   }
 }
