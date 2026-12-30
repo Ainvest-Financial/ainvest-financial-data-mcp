@@ -79,7 +79,7 @@ def render(row):
     ex = next(iter(venues))
     if any(ex not in NUMBERS[n] for n in numbers):
         return result(ticker,"conflicting venue evidence")
-    return result(ticker,url=f"https://www.ainvest.com/{route}/{ex}-{ticker}/")
+    return result(ticker,url=f"https://www.ainvest.com/{route}/{ex}-{ticker}/?utm_source=financial-mcp")
 
 if __name__ == "__main__":
     try:

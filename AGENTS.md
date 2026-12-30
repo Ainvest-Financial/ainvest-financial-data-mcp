@@ -20,3 +20,5 @@ Only change client settings for an explicit setup request. Preserve unrelated co
 - Keep installation decisions and verification steps in INSTALL.md. Check README quick-start commands against it.
 - When changing the endpoint, check .mcp.json, all three client examples, documentation and encoded install links.
 - Check local links and configuration syntax. For packaging changes, test discovery in an isolated client. An offline example cannot verify live access.
+- Keep the `X-MCP-Channel: github` header on GitHub install configs (.mcp.json, examples, README and INSTALL instructions, encoded install links) and append `utm_source=financial-mcp` to every AInvest page link in the README and skill.
+- Use **Grok Build** (formerly Cursor) in user-facing text. Keep `.cursor` config paths, `cursor://` deeplinks and `cursor.com` links unchanged.
